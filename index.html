@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Forever Love ❤️</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --soft-white: #fff5f6;
+            --heart-color: rgba(255, 77, 109, 0.4);
+        }
+
+        body {
+            background-color: #ffe5ec;
+            font-family: 'Georgia', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: var(--heart-color);
+            font-size: 20px;
+            user-select: none;
+            z-index: -1;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #main-card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+            border: 4px solid white;
+            outline: 2px solid var(--pink);
+        }
+
+        .avatar-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .avatar:hover { transform: scale(1.1); }
+        .bounce { animation: bounce 0.6s infinite alternate; }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+
+        /* Character Specific Styles */
+        .character-img { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--pink); margin-bottom: 5px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 50px;}
+
+        h2 { color: var(--pink); margin: 10px 0; }
+        #message-box { min-height: 120px; color: #555; line-height: 1.5; margin: 15px 0; font-style: italic;}
+        
+        button {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #secret-pop {
+            display: none;
+            color: #d00000;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <div class="avatar-container">
+            <div onclick="showSecret()">
+                <div class="character-img avatar bounce" title="Click me!">👩‍🦰</div>
+                <small><b>Tuntun Motu 💕</b></small>
+            </div>
+            <div>
+                <div class="character-img" style="filter: grayscale(0.2);">🧔👓</div>
+                <small><b>Chotu Motu 💖</b></small>
+            </div>
+        </div>
+
+        <div id="secret-pop">“Psst… I love you more than yesterday, less than tomorrow.” 💋</div>
+
+        <h2 id="day-title">Our Valentine Week</h2>
+        <div id="message-box">
+            <p id="wish-text">Hey Chotu Motu... click the button to see today's surprise!</p>
+        </div>
+
+        <button onclick="checkDay()">Reveal Today's Love</button>
+    </div>
+
+    <script>
+        const timeline = {
+            7: { title: "Rose Day 🌹", wish: "Happy Rose Day, my king! You are the flower that never fades in my garden." },
+            8: { title: "Propose Day 💍", wish: "I'd say YES to you every single day of my life. Happy Propose Day!" },
+            9: { title: "Chocolate Day 🍫", wish: "You're sweeter than any Belgian truffle. Happy Chocolate Day, Motu!" },
+            10: { title: "Teddy Day 🧸", wish: "I'm your permanent teddy, and you're mine. Happy Teddy Day!" },
+            11: { title: "Promise Day 🤝", wish: "I promise to hold your hand through every high and low. Forever." },
+            12: { title: "Hug Day 🤗", wish: "One hug from you fixes everything. Happy Hug Day, my safe place." },
+            13: { title: "Kiss Day 💋", wish: "Seal it with a kiss! Sending you all my love today." },
+            14: { title: "Valentine’s Day ❤️", wish: "Chotu Motu…<br>Will you be my Valentine, for every lifetime? 💍❤️<br><br><b>Forever yours, Tuntun Motu 💕</b>" }
+        };
+
+        function checkDay() {
+            const now = new Date();
+            const date = now.getDate();
+            const month = now.getMonth() + 1; // February is 2
+
+            if (month !== 2) {
+                document.getElementById('wish-text').innerText = "Our love story starts in February! Wait for the magic.";
+                return;
+            }
+
+            if (timeline[date]) {
+                document.getElementById('day-title').innerText = timeline[date].title;
+                document.getElementById('wish-text').innerHTML = timeline[date].wish;
+                if (date === 14) {
+                    document.body.style.backgroundColor = "#ff4d6d";
+                    document.getElementById('main-card').style.transform = "scale(1.1)";
+                }
+            } else if (date < 7) {
+                document.getElementById('wish-text').innerText = "Patience, Chotu Motu! Our Valentine Week starts on Feb 7th! 😉";
+            } else {
+                document.getElementById('wish-text').innerText = "Every day is Valentine's Day when I'm with you! ❤️";
+            }
+        }
+
+        function showSecret() {
+            const pop = document.getElementById('secret-pop');
+            pop.style.display = 'block';
+            setTimeout(() => { pop.style.display = 'none'; }, 4000);
+        }
+
+        // Create Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
